@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.env
+license.json
+scheduled_posts.json
+*.zip
+.DS_Store

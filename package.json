@@ -1,0 +1,54 @@
+{
+  "name": "wp-fb-autoposter",
+  "version": "1.0.0",
+  "description": "WordPress and Facebook content autoposter automation tool",
+  "main": "main.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "app": "electron .",
+    "dist": "electron-builder"
+  },
+  "dependencies": {
+    "@google/generative-ai": "^0.12.0",
+    "axios": "^1.7.2",
+    "cheerio": "^1.0.0-rc.12",
+    "dotenv": "^16.4.5",
+    "electron-updater": "^6.8.9",
+    "express": "^4.19.2",
+    "youtube-transcript-plus": "^2.0.0"
+  },
+  "devDependencies": {
+    "electron": "^30.0.9",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.autoposter.app",
+    "productName": "AutoPoster",
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "Tuong134",
+        "repo": "autopost"
+      }
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "icon": "public/icon.ico"
+    },
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "public/**/*",
+      "main.js",
+      "server.js",
+      "package.json"
+    ]
+  },
+  "author": "Antigravity",
+  "license": "ISC"
+}
